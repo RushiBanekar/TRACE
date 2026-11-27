@@ -17,9 +17,13 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-  fonts:
-    - family: JetBrainsMono
-      fonts:
-        - asset: assets/fonts/JetBrainsMono.ttf
-        - asset: assets/fonts/JetBrainsMono-Bold.ttf
-          weight: 700
+  # Font files are pending upload (GitHub web-upload limits). They are in
+  # workbench-app-src-backup.zip in this repo - unzip and restore assets/fonts/
+  # then uncomment this section for the JetBrains Mono look. Without it the app
+  # builds and runs with the system default font.
+  # fonts:
+  #   - family: JetBrainsMono
+  #     fonts:
+  #       - asset: assets/fonts/JetBrainsMono.ttf
+  #       - asset: assets/fonts/JetBrainsMono-Bold.ttf
+  #         weight: 700
