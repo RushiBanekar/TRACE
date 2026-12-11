@@ -1,0 +1,32 @@
+/tmp/ocrbench/run2.py:15: UserWarning: `lang` and `ocr_version` will be ignored when model names or model directories are not `None`.
+  ocr_j = PaddleOCR(text_detection_model_name='PP-OCRv5_mobile_det',
+[32mCreating model: ('PP-OCRv5_mobile_det', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `/home/sandbox/.paddlex/official_models/PP-OCRv5_mobile_det`.[0m
+/tmp/pp_env/paddle/utils/cpp_extension/extension_utils.py:712: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+[32mCreating model: ('japan_PP-OCRv3_mobile_rec', None, None)[0m
+[33mChecking connectivity to the model hosters, this may take a while. To bypass this check, set `PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK` to `True`.[0m
+[32mUsing official model (japan_PP-OCRv3_mobile_rec), the model files will be automatically downloaded and saved in `/home/sandbox/.paddlex/official_models/japan_PP-OCRv3_mobile_rec`.[0m
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files:  17%|█▋        | 1/6 [00:00<00:01,  4.73it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00,  6.94it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00,  6.77it/s]
+/tmp/ocrbench/run2.py:23: UserWarning: `lang` and `ocr_version` will be ignored when model names or model directories are not `None`.
+  ocr_s = PaddleOCR(text_detection_model_name='PP-OCRv5_mobile_det',
+[32mCreating model: ('PP-LCNet_x1_0_textline_ori', None, None)[0m
+[32mUsing official model (PP-LCNet_x1_0_textline_ori), the model files will be automatically downloaded and saved in `/home/sandbox/.paddlex/official_models/PP-LCNet_x1_0_textline_ori`.[0m
+=== snack ja-mobile, 1.8s ===
+0.221  アド
+0.954  Yahato
+0.182  ロんロaeo
+0.107  愛
+0.928  チョコレート株
+0.383  タルシシムいのル
+0.307  おやのばみヨ
+0.000  
+0.223  幽
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files:  17%|█▋        | 1/6 [00:00<00:00,  9.30it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 12.53it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 12.30it/s]
+[32mCreating model: ('PP-OCRv5_mobile_det', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `/home/sandbox/.paddlex/official_models/PP-OCRv5_mobile_det`.[0m
+[32mCreating model: ('PP-OCRv5_server_rec', None, None)[0m
+[32mUsing official model (PP-OCRv5_server_rec), the model files will be automatically downloaded and saved in `/home/sandbox/.paddlex/official_models/PP-OCRv5_server_rec`.[0m
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files:  17%|█▋        | 1/6 [00:00<00:00,  8.24it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00,  6.52it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00,  6.59it/s]
+=== bottle en-server+orient, 1.7s ===
+0.115  好

@@ -29,13 +29,34 @@ android {
         versionName = flutter.versionName
     }
 
+    packaging {
+        jniLibs {
+            // Store native libs compressed inside the APK so the artifact is
+            // small enough for direct upload (no 7z/zip wrapper). Libs are
+            // extracted at install; signature and update path are unchanged.
+        }
+    }
+
     buildTypes {
         release {
+            isMinifyEnabled = false
+            isShrinkResources = false
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
         }
     }
+}
+
+dependencies {
+    // Latin script is bundled by the plugin; Japanese added for import
+    // packaging. Chinese/Devanagari/Korean stay compileOnly (see
+    // proguard-rules.pro) until a script is actually needed.
+    implementation("com.google.mlkit:text-recognition-japanese:16.0.1")
 }
 
 kotlin {

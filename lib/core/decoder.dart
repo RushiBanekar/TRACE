@@ -1,4 +1,4 @@
-/// Workbench decoder core: pure detection/decoding/identification logic.
+/// TRACE decoder core: pure detection/decoding/identification logic.
 /// Ported from the tested JavaScript prototype (28/28 unit tests there).
 /// No I/O, no Flutter imports - usable on-device, in tests, and server-side.
 library;
@@ -51,7 +51,7 @@ double englishScore(String s) {
       letters++;
     }
   }
-  if (letters == 0) return printableRatio(s) * 0.5;
+  if (letters == 0) return -50 + printableRatio(s); // no letters: noise, not a message
   engFreq.forEach((k, f) {
     final expected = f / 100 * letters;
     final got = (counts[k] ?? 0).toDouble();
@@ -68,6 +68,16 @@ double englishScore(String s) {
     score += re.allMatches(lower).length * 20;
   }
   score += printableRatio(s) * 10;
+  // Dense punctuation/symbols are a mis-decode signature (e.g. ROT47 of bytes).
+  var symbols = 0;
+  for (final c in s.codeUnits) {
+    final isLetter = (c >= 65 && c < 91) || (c >= 97 && c < 123);
+    final isDigit = c >= 48 && c < 58;
+    final isSpace = c == 32 || c == 9 || c == 10 || c == 13;
+    if (!isLetter && !isDigit && !isSpace) symbols++;
+  }
+  final symRatio = symbols / s.length;
+  if (symRatio > 0.35) score -= (symRatio - 0.35) * 150;
   return score;
 }
 
@@ -254,6 +264,48 @@ List<CaesarCandidate> caesarBrute(String s, [int topN = 3]) {
   return results.take(topN).toList();
 }
 
+const _caesarWords = {
+  'the', 'and', 'you', 'that', 'have', 'for', 'not', 'with', 'this', 'are',
+  'was', 'is', 'it', 'in', 'to', 'of', 'we', 'all', 'your', 'be', 'on', 'at',
+  'as', 'by', 'he', 'she', 'me', 'my', 'or', 'an', 'if', 'so', 'do', 'no',
+  'but', 'can', 'one', 'will', 'from', 'they', 'his', 'her', 'our', 'out',
+  'who', 'what', 'when', 'where', 'here', 'there', 'hello', 'world', 'flag',
+  'key', 'secret', 'message', 'password', 'meet', 'noon', 'attack', 'dawn',
+  'treasure', 'hidden', 'under', 'over', 'old', 'tree', 'love', 'test',
+  'quick', 'brown', 'fox', 'jumps', 'lazy', 'dog', 'river', 'night', 'day',
+  'time', 'good', 'bad', 'yes', 'come', 'go', 'see', 'now', 'today',
+};
+
+({int words, int hits}) _wordHits(String s) {
+  final toks = RegExp(r'[a-zA-Z]{2,}').allMatches(s).map((m) => m.group(0)!.toLowerCase()).toList();
+  return (words: toks.length, hits: toks.where(_caesarWords.contains).length);
+}
+
+/// Best Caesar shift of [s] judged by whole common words (ties broken by
+/// englishScore), or null when no shift is convincingly English. Returns the
+/// forward shift n applied with [caesarShift].
+CaesarCandidate? caesarBestByWords(String s) {
+  if (!RegExp(r'[a-zA-Z]{3,}').hasMatch(s)) return null;
+  final base = _wordHits(s);
+  CaesarCandidate? best;
+  var bestHits = -1;
+  for (var n = 1; n < 26; n++) {
+    final out = caesarShift(s, n);
+    final h = _wordHits(out);
+    final sc = englishScore(out);
+    if (h.hits > bestHits || (h.hits == bestHits && best != null && sc > best.score)) {
+      bestHits = h.hits;
+      best = CaesarCandidate(n, out, sc);
+    }
+  }
+  if (best == null) return null;
+  final h = _wordHits(best.text);
+  final enough = h.hits >= 2 || (h.words == 1 && h.hits == 1 && best.text.trim().length >= 4);
+  final frac = h.words == 0 ? 0.0 : h.hits / h.words;
+  if (!enough || frac < 0.4 || h.hits <= base.hits) return null;
+  return best;
+}
+
 // ---------- format identification (on the RAW input) ----------
 
 class Finding {
@@ -411,8 +463,25 @@ List<DecodeResult> autoDecode(String input) {
         queue.add(_Node(out, [...node.path, tr.key]));
       }
     }
+    // Caesar: all 25 shifts are tried at each node. englishScore alone cannot
+    // separate real text from gibberish (short real sentences score lower
+    // than some gibberish), so a shift is only queued when whole common
+    // English words appear in it and clearly more than in the input.
+    final cb = caesarBestByWords(node.text);
+    if (cb != null) {
+      final key = cb.text.trim();
+      if (!visited.contains(key)) {
+        visited.add(key);
+        // caesarShift(s, n) shifts forward by n, i.e. undoes a cipher shift
+        // of 26-n; the label names the shift that was undone.
+        queue.add(_Node(cb.text, [...node.path, 'Caesar -${26 - cb.shift}']));
+      }
+    }
     if (node.path.isNotEmpty && printableRatio(node.text) >= 0.9 && !node.text.contains('�')) {
-      results.add(DecodeResult(node.text, node.path, englishScore(node.text)));
+      // Prefer fewer steps: chains must earn extra steps with clearly better text.
+      final depthPenalty = (node.path.length - 1) * 8.0;
+      results.add(DecodeResult(
+          node.text, node.path, englishScore(node.text) - depthPenalty));
     }
   }
   results.sort((a, b) => b.score.compareTo(a.score));

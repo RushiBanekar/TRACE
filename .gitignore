@@ -3,4 +3,10 @@
 build/
 .flutter-plugins
 .flutter-plugins-dependencies
-pubspec.lock
+*.keystore
+test/failures/
+tool/known_accounts.json
+android/local.properties
+.idea/
+*.iml
+RECOVERY-*.md

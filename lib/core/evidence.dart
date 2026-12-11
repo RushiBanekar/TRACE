@@ -1,6 +1,6 @@
 /// Evidence core: content hashing and a chain-of-custody style log.
 ///
-/// Every artifact the workbench touches (an image, a decoded string, a
+/// Every artifact TRACE touches (an image, a decoded string, a
 /// downloaded page) gets a SHA-256 digest recorded alongside what it is,
 /// where it came from, and when it was seen. The log is append-only:
 /// entries are never edited or deleted, only added, so the record of an

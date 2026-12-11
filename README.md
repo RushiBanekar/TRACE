@@ -1,42 +1,43 @@
-# Workbench
+# TRACE
 
-Personal OSINT + digital-forensics app. Native Flutter client (Android APK first, Windows after), all analysis on-device, FastAPI backend added later only for what a phone cannot do.
+Personal OSINT and digital-forensics app for Android, written in Flutter. All analysis runs on the device: no accounts, no paid APIs, no server in the middle.
+
+## Modules
+
+- **Decoder** - auto-detects an encoding or cipher in a pasted string or a scanned code and shows every candidate decode ranked by likelihood, with the reasoning for each.
+- **Forensics** - image and file analysis: metadata from wherever it hides in a file, OCR on the photo with boxes drawn over the exact text lines the recogniser returned, an enhance pass (grayscale, contrast, sharpen, upscale) that re-runs OCR on a cleaned copy while keeping the original results, barcode reading, and reference-photo comparison.
+- **Evidence log** - append-only log where every entry carries a SHA-256 hash of its content, so a record cannot be quietly edited after the fact.
+- **Dossier** - takes a name, email or username, gathers public profile hits across a fixed set of public sources, and ranks them for closeness using only text the user supplies about themselves (name, college, city, course, interests, handles). Photos in the results are loaded from each profile's own public URL and shown above the details.
 
 ## Status
 
-Foundation stage. Done and tested: decoder core (`lib/core/decoder.dart`), media-forensics core (`lib/core/forensics.dart`), append-only SHA-256 evidence log (`lib/core/evidence.dart`), Flutter app shell with themed dashboard and a working decoder screen. 44/44 tests pass including golden renders. Forensics and evidence screens are next; person search (OSINT) is scoped in `docs/person-search-requirements.md` for a later phase.
+v1.0.0 (build 6080), Android arm64, minSdk 24. Package `dev.workbench.workbench` (unchanged from earlier builds so updates install in place).
 
-## Repo state (interim web upload)
+## Layout
 
-The source tree was uploaded through GitHub's web UI. Binary assets are pending (platform upload limits): bundled fonts (`assets/fonts/`), golden test images (`test/goldens/`), Android launcher icons, and the Windows app icon. Everything else is complete.
+- `lib/core/` - pure Dart logic with no Flutter imports, so it can be unit tested: decoder, forensics, evidence log, person search, closeness ranking, report building.
+- `lib/ui/` - Flutter screens: dashboard console, decoder, forensics, dossier, reports, settings.
+- `test/` - unit, widget and golden tests.
+- `docs/` - architecture notes, acceptance records and benchmark write-ups.
+- `android/`, `windows/` - platform runners.
 
-Building from a fresh clone:
+## Build
 
-1. `flutter create --platforms=android,windows .` - regenerates the default launcher icons and any missing platform runner files (does not touch existing source).
-2. `flutter pub get`, `flutter test` - the 42 engine unit tests pass as-is.
-3. For the full JetBrains Mono look and the 2 golden tests: unzip `workbench-app-src-backup.zip` (in this repo), copy `assets/fonts/` and `test/goldens/` into place, then uncomment the `fonts:` section in `pubspec.yaml`.
+```
+flutter pub get
+flutter test
+flutter build apk --release --target-platform android-arm64
+```
 
-## Project layout
+The release APK is signed with a debug-style keystore that is not in this repo; generate your own with `keytool` and point `android/app/build.gradle.kts` at it, or build a debug APK for personal use.
 
-- `lib/core/` - pure Dart logic, no Flutter imports, unit-testable: decoder, forensics, evidence log.
-- `lib/ui/` - Flutter screens: dashboard console, decoder.
-- `test/` - unit and golden tests.
-- `docs/` - architecture notes and scoped requirements.
-- `android/`, `windows/` - Flutter platform runners.
+## Boundaries
 
-## Build the APK on the Windows laptop
+- Public sources only. No logins, no session cookies, no scraping behind a wall or a challenge.
+- No face recognition or face matching. Reference-photo comparison uses on-device embeddings and is a ranking aid, not an identification.
+- Nothing is uploaded anywhere by the UI. Images stay on the device.
+- Holehe and Maigret style results are leads to check, not proof of ownership.
 
-1. Install the Flutter SDK (stable): https://docs.flutter.dev/get-started/install/windows
-2. Install Android Studio (for the Android SDK + emulator): https://developer.android.com/studio
-3. Verify setup: `flutter doctor`
-4. Get this code: `git clone https://github.com/RushiBanekar/workbench-app.git`
-5. Run tests: `flutter test`
-6. Build the APK: `flutter build apk --debug` (debug) or `flutter build apk --release`
-7. Install on the Oppo: copy `build/app/outputs/flutter-apk/app-release.apk` to the phone and open it, or `flutter install` with USB debugging on.
+## License
 
-Sources: https://docs.flutter.dev/deployment/android
-
-## Notes
-
-- No paid AI APIs anywhere. On-device modules use open models/libraries.
-- GPU on the Acer Nitro V becomes relevant only for the SRNet stego-detector training project (V4 phase of the architecture).
+Personal project, not licensed for redistribution.

@@ -1,0 +1,1165 @@
+{
+ "report": {
+  "note": "synthetic augmentation robustness + leave-one-product-out diagnostics; queries derived from reference photos (shared source content); effective catalog 18 products; no threshold selected",
+  "variants_per_product": 4,
+  "total_queries": 72,
+  "inference_seconds": 54.0,
+  "robustness": {
+   "top1": "72/72",
+   "top3": "72/72"
+  },
+  "known_own_score": {
+   "min": 0.8332,
+   "median": 0.9752,
+   "max": 0.9996
+  },
+  "unknown_top1_score": {
+   "min": 0.5643,
+   "median": 0.7636,
+   "max": 0.9186
+  },
+  "overlap": "known min 0.8332 vs unknown max 0.9186",
+  "unknown_exceeding_lowest_known": "14/72",
+  "known_below_highest_unknown": "11/72",
+  "per_product": {
+   "3175681077324": {
+    "name": "Biscuit chocolat saveur amande",
+    "top1": 4,
+    "worst_rank": 1,
+    "n": 4,
+    "confusions": {}
+   },
+   "8410376059373": {
+    "name": "Gullon ostya Kaka\u00f3 60g",
+    "top1": 4,
+    "worst_rank": 1,
+    "n": 4,
+    "confusions": {}
+   },
+   "8410376037784": {
+    "name": "Sandwich Zero Sin Az\u00facares",
+    "top1": 4,
+    "worst_rank": 1,
+    "n": 4,
+    "confusions": {}
+   },
+   "5201004020338": {
+    "name": "Caprice",
+    "top1": 4,
+    "worst_rank": 1,
+    "n": 4,
+    "confusions": {}
+   },
+   "8000500037560": {
+    "name": "bueno",
+    "top1": 4,
+    "worst_rank": 1,
+    "n": 4,
+    "confusions": {}
+   },
+   "3175681790285": {
+    "name": "S\u00e9same Chocolat",
+    "top1": 4,
+    "worst_rank": 1,
+    "n": 4,
+    "confusions": {}
+   },
+   "5900951313592": {
+    "name": "Twix",
+    "top1": 4,
+    "worst_rank": 1,
+    "n": 4,
+    "confusions": {}
+   },
+   "3175680012937": {
+    "name": "Biscuit chocolat noir",
+    "top1": 4,
+    "worst_rank": 1,
+    "n": 4,
+    "confusions": {}
+   },
+   "3175681272941": {
+    "name": "Gerble - Organic Chocolate Cookie Flavored w/ Banana, 132g (4.7oz)",
+    "top1": 4,
+    "worst_rank": 1,
+    "n": 4,
+    "confusions": {}
+   },
+   "8410376061789": {
+    "name": "GLuTEN FREE Sandwich Chocolate",
+    "top1": 4,
+    "worst_rank": 1,
+    "n": 4,
+    "confusions": {}
+   },
+   "8595229900504": {
+    "name": "M\u00fcsli oat biscuits",
+    "top1": 4,
+    "worst_rank": 1,
+    "n": 4,
+    "confusions": {}
+   },
+   "7622300331283": {
+    "name": "\u0412\u0430\u0444\u043b\u0430 \u041c\u041e\u0420\u0415\u041d\u0418 maxx",
+    "top1": 4,
+    "worst_rank": 1,
+    "n": 4,
+    "confusions": {}
+   },
+   "5053990161669": {
+    "name": "Paprika Chips",
+    "top1": 4,
+    "worst_rank": 1,
+    "n": 4,
+    "confusions": {}
+   },
+   "5060042641406": {
+    "name": "Sea salt & cider vinegar",
+    "top1": 4,
+    "worst_rank": 1,
+    "n": 4,
+    "confusions": {}
+   },
+   "3497911119124": {
+    "name": "Chips Craquante Sel Brets",
+    "top1": 4,
+    "worst_rank": 1,
+    "n": 4,
+    "confusions": {}
+   },
+   "3497917000518": {
+    "name": "Ch\u00e8vre piment d'Espelette",
+    "top1": 4,
+    "worst_rank": 1,
+    "n": 4,
+    "confusions": {}
+   },
+   "4543112882783": {
+    "name": "Chocobi Star Shaped Chocolate Biscuit",
+    "top1": 4,
+    "worst_rank": 1,
+    "n": 4,
+    "confusions": {}
+   },
+   "3017620422003": {
+    "name": "Nutella",
+    "top1": 4,
+    "worst_rank": 1,
+    "n": 4,
+    "confusions": {}
+   }
+  }
+ },
+ "rows": [
+  {
+   "product": "3175681077324",
+   "variant": "crop85",
+   "top1": "3175681077324",
+   "top1_score": 0.9716218709945679,
+   "own_rank": 1,
+   "own_score": 0.9716218709945679
+  },
+  {
+   "product": "3175681077324",
+   "variant": "rot12",
+   "top1": "3175681077324",
+   "top1_score": 0.9420807361602783,
+   "own_rank": 1,
+   "own_score": 0.9420807361602783
+  },
+  {
+   "product": "3175681077324",
+   "variant": "jpg35",
+   "top1": "3175681077324",
+   "top1_score": 0.9877286553382874,
+   "own_rank": 1,
+   "own_score": 0.9877286553382874
+  },
+  {
+   "product": "3175681077324",
+   "variant": "dark",
+   "top1": "3175681077324",
+   "top1_score": 0.9993955492973328,
+   "own_rank": 1,
+   "own_score": 0.9993955492973328
+  },
+  {
+   "product": "8410376059373",
+   "variant": "crop85",
+   "top1": "8410376059373",
+   "top1_score": 0.9544864892959595,
+   "own_rank": 1,
+   "own_score": 0.9544864892959595
+  },
+  {
+   "product": "8410376059373",
+   "variant": "rot12",
+   "top1": "8410376059373",
+   "top1_score": 0.8331918120384216,
+   "own_rank": 1,
+   "own_score": 0.8331918120384216
+  },
+  {
+   "product": "8410376059373",
+   "variant": "jpg35",
+   "top1": "8410376059373",
+   "top1_score": 0.9753235578536987,
+   "own_rank": 1,
+   "own_score": 0.9753235578536987
+  },
+  {
+   "product": "8410376059373",
+   "variant": "dark",
+   "top1": "8410376059373",
+   "top1_score": 0.9974657297134399,
+   "own_rank": 1,
+   "own_score": 0.9974657297134399
+  },
+  {
+   "product": "8410376037784",
+   "variant": "crop85",
+   "top1": "8410376037784",
+   "top1_score": 0.9751090407371521,
+   "own_rank": 1,
+   "own_score": 0.9751090407371521
+  },
+  {
+   "product": "8410376037784",
+   "variant": "rot12",
+   "top1": "8410376037784",
+   "top1_score": 0.8952799439430237,
+   "own_rank": 1,
+   "own_score": 0.8952799439430237
+  },
+  {
+   "product": "8410376037784",
+   "variant": "jpg35",
+   "top1": "8410376037784",
+   "top1_score": 0.9933140873908997,
+   "own_rank": 1,
+   "own_score": 0.9933140873908997
+  },
+  {
+   "product": "8410376037784",
+   "variant": "dark",
+   "top1": "8410376037784",
+   "top1_score": 0.9994677901268005,
+   "own_rank": 1,
+   "own_score": 0.9994677901268005
+  },
+  {
+   "product": "5201004020338",
+   "variant": "crop85",
+   "top1": "5201004020338",
+   "top1_score": 0.9547730088233948,
+   "own_rank": 1,
+   "own_score": 0.9547730088233948
+  },
+  {
+   "product": "5201004020338",
+   "variant": "rot12",
+   "top1": "5201004020338",
+   "top1_score": 0.9332754611968994,
+   "own_rank": 1,
+   "own_score": 0.9332754611968994
+  },
+  {
+   "product": "5201004020338",
+   "variant": "jpg35",
+   "top1": "5201004020338",
+   "top1_score": 0.994249701499939,
+   "own_rank": 1,
+   "own_score": 0.994249701499939
+  },
+  {
+   "product": "5201004020338",
+   "variant": "dark",
+   "top1": "5201004020338",
+   "top1_score": 0.9996140003204346,
+   "own_rank": 1,
+   "own_score": 0.9996140003204346
+  },
+  {
+   "product": "8000500037560",
+   "variant": "crop85",
+   "top1": "8000500037560",
+   "top1_score": 0.9652029275894165,
+   "own_rank": 1,
+   "own_score": 0.9652029275894165
+  },
+  {
+   "product": "8000500037560",
+   "variant": "rot12",
+   "top1": "8000500037560",
+   "top1_score": 0.9421815276145935,
+   "own_rank": 1,
+   "own_score": 0.9421815276145935
+  },
+  {
+   "product": "8000500037560",
+   "variant": "jpg35",
+   "top1": "8000500037560",
+   "top1_score": 0.9916735887527466,
+   "own_rank": 1,
+   "own_score": 0.9916735887527466
+  },
+  {
+   "product": "8000500037560",
+   "variant": "dark",
+   "top1": "8000500037560",
+   "top1_score": 0.9992955327033997,
+   "own_rank": 1,
+   "own_score": 0.9992955327033997
+  },
+  {
+   "product": "3175681790285",
+   "variant": "crop85",
+   "top1": "3175681790285",
+   "top1_score": 0.9557648301124573,
+   "own_rank": 1,
+   "own_score": 0.9557648301124573
+  },
+  {
+   "product": "3175681790285",
+   "variant": "rot12",
+   "top1": "3175681790285",
+   "top1_score": 0.9337475299835205,
+   "own_rank": 1,
+   "own_score": 0.9337475299835205
+  },
+  {
+   "product": "3175681790285",
+   "variant": "jpg35",
+   "top1": "3175681790285",
+   "top1_score": 0.9861817359924316,
+   "own_rank": 1,
+   "own_score": 0.9861817359924316
+  },
+  {
+   "product": "3175681790285",
+   "variant": "dark",
+   "top1": "3175681790285",
+   "top1_score": 0.9993396997451782,
+   "own_rank": 1,
+   "own_score": 0.9993396997451782
+  },
+  {
+   "product": "5900951313592",
+   "variant": "crop85",
+   "top1": "5900951313592",
+   "top1_score": 0.9793082475662231,
+   "own_rank": 1,
+   "own_score": 0.9793082475662231
+  },
+  {
+   "product": "5900951313592",
+   "variant": "rot12",
+   "top1": "5900951313592",
+   "top1_score": 0.9420409202575684,
+   "own_rank": 1,
+   "own_score": 0.9420409202575684
+  },
+  {
+   "product": "5900951313592",
+   "variant": "jpg35",
+   "top1": "5900951313592",
+   "top1_score": 0.9891412854194641,
+   "own_rank": 1,
+   "own_score": 0.9891412854194641
+  },
+  {
+   "product": "5900951313592",
+   "variant": "dark",
+   "top1": "5900951313592",
+   "top1_score": 0.9995272159576416,
+   "own_rank": 1,
+   "own_score": 0.9995272159576416
+  },
+  {
+   "product": "3175680012937",
+   "variant": "crop85",
+   "top1": "3175680012937",
+   "top1_score": 0.9343791007995605,
+   "own_rank": 1,
+   "own_score": 0.9343791007995605
+  },
+  {
+   "product": "3175680012937",
+   "variant": "rot12",
+   "top1": "3175680012937",
+   "top1_score": 0.8744820356369019,
+   "own_rank": 1,
+   "own_score": 0.8744820356369019
+  },
+  {
+   "product": "3175680012937",
+   "variant": "jpg35",
+   "top1": "3175680012937",
+   "top1_score": 0.9848393201828003,
+   "own_rank": 1,
+   "own_score": 0.9848393201828003
+  },
+  {
+   "product": "3175680012937",
+   "variant": "dark",
+   "top1": "3175680012937",
+   "top1_score": 0.9988006353378296,
+   "own_rank": 1,
+   "own_score": 0.9988006353378296
+  },
+  {
+   "product": "3175681272941",
+   "variant": "crop85",
+   "top1": "3175681272941",
+   "top1_score": 0.9359185099601746,
+   "own_rank": 1,
+   "own_score": 0.9359185099601746
+  },
+  {
+   "product": "3175681272941",
+   "variant": "rot12",
+   "top1": "3175681272941",
+   "top1_score": 0.8891619443893433,
+   "own_rank": 1,
+   "own_score": 0.8891619443893433
+  },
+  {
+   "product": "3175681272941",
+   "variant": "jpg35",
+   "top1": "3175681272941",
+   "top1_score": 0.9829621911048889,
+   "own_rank": 1,
+   "own_score": 0.9829621911048889
+  },
+  {
+   "product": "3175681272941",
+   "variant": "dark",
+   "top1": "3175681272941",
+   "top1_score": 0.9991298913955688,
+   "own_rank": 1,
+   "own_score": 0.9991298913955688
+  },
+  {
+   "product": "8410376061789",
+   "variant": "crop85",
+   "top1": "8410376061789",
+   "top1_score": 0.915297269821167,
+   "own_rank": 1,
+   "own_score": 0.915297269821167
+  },
+  {
+   "product": "8410376061789",
+   "variant": "rot12",
+   "top1": "8410376061789",
+   "top1_score": 0.9370110034942627,
+   "own_rank": 1,
+   "own_score": 0.9370110034942627
+  },
+  {
+   "product": "8410376061789",
+   "variant": "jpg35",
+   "top1": "8410376061789",
+   "top1_score": 0.9905160069465637,
+   "own_rank": 1,
+   "own_score": 0.9905160069465637
+  },
+  {
+   "product": "8410376061789",
+   "variant": "dark",
+   "top1": "8410376061789",
+   "top1_score": 0.9993301630020142,
+   "own_rank": 1,
+   "own_score": 0.9993301630020142
+  },
+  {
+   "product": "8595229900504",
+   "variant": "crop85",
+   "top1": "8595229900504",
+   "top1_score": 0.946061372756958,
+   "own_rank": 1,
+   "own_score": 0.946061372756958
+  },
+  {
+   "product": "8595229900504",
+   "variant": "rot12",
+   "top1": "8595229900504",
+   "top1_score": 0.9170895218849182,
+   "own_rank": 1,
+   "own_score": 0.9170895218849182
+  },
+  {
+   "product": "8595229900504",
+   "variant": "jpg35",
+   "top1": "8595229900504",
+   "top1_score": 0.9888949394226074,
+   "own_rank": 1,
+   "own_score": 0.9888949394226074
+  },
+  {
+   "product": "8595229900504",
+   "variant": "dark",
+   "top1": "8595229900504",
+   "top1_score": 0.9993195533752441,
+   "own_rank": 1,
+   "own_score": 0.9993195533752441
+  },
+  {
+   "product": "7622300331283",
+   "variant": "crop85",
+   "top1": "7622300331283",
+   "top1_score": 0.9251974821090698,
+   "own_rank": 1,
+   "own_score": 0.9251974821090698
+  },
+  {
+   "product": "7622300331283",
+   "variant": "rot12",
+   "top1": "7622300331283",
+   "top1_score": 0.8402464389801025,
+   "own_rank": 1,
+   "own_score": 0.8402464389801025
+  },
+  {
+   "product": "7622300331283",
+   "variant": "jpg35",
+   "top1": "7622300331283",
+   "top1_score": 0.9763712286949158,
+   "own_rank": 1,
+   "own_score": 0.9763712286949158
+  },
+  {
+   "product": "7622300331283",
+   "variant": "dark",
+   "top1": "7622300331283",
+   "top1_score": 0.9988707304000854,
+   "own_rank": 1,
+   "own_score": 0.9988707304000854
+  },
+  {
+   "product": "5053990161669",
+   "variant": "crop85",
+   "top1": "5053990161669",
+   "top1_score": 0.9420003890991211,
+   "own_rank": 1,
+   "own_score": 0.9420003890991211
+  },
+  {
+   "product": "5053990161669",
+   "variant": "rot12",
+   "top1": "5053990161669",
+   "top1_score": 0.8975749611854553,
+   "own_rank": 1,
+   "own_score": 0.8975749611854553
+  },
+  {
+   "product": "5053990161669",
+   "variant": "jpg35",
+   "top1": "5053990161669",
+   "top1_score": 0.9858591556549072,
+   "own_rank": 1,
+   "own_score": 0.9858591556549072
+  },
+  {
+   "product": "5053990161669",
+   "variant": "dark",
+   "top1": "5053990161669",
+   "top1_score": 0.9992920160293579,
+   "own_rank": 1,
+   "own_score": 0.9992920160293579
+  },
+  {
+   "product": "5060042641406",
+   "variant": "crop85",
+   "top1": "5060042641406",
+   "top1_score": 0.912544310092926,
+   "own_rank": 1,
+   "own_score": 0.912544310092926
+  },
+  {
+   "product": "5060042641406",
+   "variant": "rot12",
+   "top1": "5060042641406",
+   "top1_score": 0.9191139936447144,
+   "own_rank": 1,
+   "own_score": 0.9191139936447144
+  },
+  {
+   "product": "5060042641406",
+   "variant": "jpg35",
+   "top1": "5060042641406",
+   "top1_score": 0.9740944504737854,
+   "own_rank": 1,
+   "own_score": 0.9740944504737854
+  },
+  {
+   "product": "5060042641406",
+   "variant": "dark",
+   "top1": "5060042641406",
+   "top1_score": 0.9992705583572388,
+   "own_rank": 1,
+   "own_score": 0.9992705583572388
+  },
+  {
+   "product": "3497911119124",
+   "variant": "crop85",
+   "top1": "3497911119124",
+   "top1_score": 0.9606935381889343,
+   "own_rank": 1,
+   "own_score": 0.9606935381889343
+  },
+  {
+   "product": "3497911119124",
+   "variant": "rot12",
+   "top1": "3497911119124",
+   "top1_score": 0.9323803186416626,
+   "own_rank": 1,
+   "own_score": 0.9323803186416626
+  },
+  {
+   "product": "3497911119124",
+   "variant": "jpg35",
+   "top1": "3497911119124",
+   "top1_score": 0.9863826632499695,
+   "own_rank": 1,
+   "own_score": 0.9863826632499695
+  },
+  {
+   "product": "3497911119124",
+   "variant": "dark",
+   "top1": "3497911119124",
+   "top1_score": 0.9993748664855957,
+   "own_rank": 1,
+   "own_score": 0.9993748664855957
+  },
+  {
+   "product": "3497917000518",
+   "variant": "crop85",
+   "top1": "3497917000518",
+   "top1_score": 0.9527491331100464,
+   "own_rank": 1,
+   "own_score": 0.9527491331100464
+  },
+  {
+   "product": "3497917000518",
+   "variant": "rot12",
+   "top1": "3497917000518",
+   "top1_score": 0.942578911781311,
+   "own_rank": 1,
+   "own_score": 0.942578911781311
+  },
+  {
+   "product": "3497917000518",
+   "variant": "jpg35",
+   "top1": "3497917000518",
+   "top1_score": 0.9911031723022461,
+   "own_rank": 1,
+   "own_score": 0.9911031723022461
+  },
+  {
+   "product": "3497917000518",
+   "variant": "dark",
+   "top1": "3497917000518",
+   "top1_score": 0.9995111227035522,
+   "own_rank": 1,
+   "own_score": 0.9995111227035522
+  },
+  {
+   "product": "4543112882783",
+   "variant": "crop85",
+   "top1": "4543112882783",
+   "top1_score": 0.9407399892807007,
+   "own_rank": 1,
+   "own_score": 0.9407399892807007
+  },
+  {
+   "product": "4543112882783",
+   "variant": "rot12",
+   "top1": "4543112882783",
+   "top1_score": 0.8810927867889404,
+   "own_rank": 1,
+   "own_score": 0.8810927867889404
+  },
+  {
+   "product": "4543112882783",
+   "variant": "jpg35",
+   "top1": "4543112882783",
+   "top1_score": 0.9766209125518799,
+   "own_rank": 1,
+   "own_score": 0.9766209125518799
+  },
+  {
+   "product": "4543112882783",
+   "variant": "dark",
+   "top1": "4543112882783",
+   "top1_score": 0.9985964298248291,
+   "own_rank": 1,
+   "own_score": 0.9985964298248291
+  },
+  {
+   "product": "3017620422003",
+   "variant": "crop85",
+   "top1": "3017620422003",
+   "top1_score": 0.9695447087287903,
+   "own_rank": 1,
+   "own_score": 0.9695447087287903
+  },
+  {
+   "product": "3017620422003",
+   "variant": "rot12",
+   "top1": "3017620422003",
+   "top1_score": 0.9038877487182617,
+   "own_rank": 1,
+   "own_score": 0.9038877487182617
+  },
+  {
+   "product": "3017620422003",
+   "variant": "jpg35",
+   "top1": "3017620422003",
+   "top1_score": 0.9944891333580017,
+   "own_rank": 1,
+   "own_score": 0.9944891333580017
+  },
+  {
+   "product": "3017620422003",
+   "variant": "dark",
+   "top1": "3017620422003",
+   "top1_score": 0.9991680979728699,
+   "own_rank": 1,
+   "own_score": 0.9991680979728699
+  }
+ ],
+ "lopo": [
+  {
+   "product": "3175681077324",
+   "variant": "crop85",
+   "false_top1": "3175681790285",
+   "false_top1_score": 0.9097731113433838
+  },
+  {
+   "product": "3175681077324",
+   "variant": "rot12",
+   "false_top1": "3175681790285",
+   "false_top1_score": 0.8781128525733948
+  },
+  {
+   "product": "3175681077324",
+   "variant": "jpg35",
+   "false_top1": "3175681790285",
+   "false_top1_score": 0.9156644344329834
+  },
+  {
+   "product": "3175681077324",
+   "variant": "dark",
+   "false_top1": "3175681790285",
+   "false_top1_score": 0.9170565605163574
+  },
+  {
+   "product": "8410376059373",
+   "variant": "crop85",
+   "false_top1": "8595229900504",
+   "false_top1_score": 0.6186434030532837
+  },
+  {
+   "product": "8410376059373",
+   "variant": "rot12",
+   "false_top1": "8595229900504",
+   "false_top1_score": 0.5689183473587036
+  },
+  {
+   "product": "8410376059373",
+   "variant": "jpg35",
+   "false_top1": "8000500037560",
+   "false_top1_score": 0.5895013809204102
+  },
+  {
+   "product": "8410376059373",
+   "variant": "dark",
+   "false_top1": "8595229900504",
+   "false_top1_score": 0.6018983125686646
+  },
+  {
+   "product": "8410376037784",
+   "variant": "crop85",
+   "false_top1": "3175681077324",
+   "false_top1_score": 0.5930960774421692
+  },
+  {
+   "product": "8410376037784",
+   "variant": "rot12",
+   "false_top1": "8000500037560",
+   "false_top1_score": 0.6244373321533203
+  },
+  {
+   "product": "8410376037784",
+   "variant": "jpg35",
+   "false_top1": "8595229900504",
+   "false_top1_score": 0.5642971992492676
+  },
+  {
+   "product": "8410376037784",
+   "variant": "dark",
+   "false_top1": "8595229900504",
+   "false_top1_score": 0.5835431814193726
+  },
+  {
+   "product": "5201004020338",
+   "variant": "crop85",
+   "false_top1": "5053990161669",
+   "false_top1_score": 0.7672727108001709
+  },
+  {
+   "product": "5201004020338",
+   "variant": "rot12",
+   "false_top1": "5053990161669",
+   "false_top1_score": 0.7708737254142761
+  },
+  {
+   "product": "5201004020338",
+   "variant": "jpg35",
+   "false_top1": "5053990161669",
+   "false_top1_score": 0.7814865708351135
+  },
+  {
+   "product": "5201004020338",
+   "variant": "dark",
+   "false_top1": "5053990161669",
+   "false_top1_score": 0.7846167683601379
+  },
+  {
+   "product": "8000500037560",
+   "variant": "crop85",
+   "false_top1": "8595229900504",
+   "false_top1_score": 0.7724013924598694
+  },
+  {
+   "product": "8000500037560",
+   "variant": "rot12",
+   "false_top1": "8595229900504",
+   "false_top1_score": 0.7591550350189209
+  },
+  {
+   "product": "8000500037560",
+   "variant": "jpg35",
+   "false_top1": "8595229900504",
+   "false_top1_score": 0.8081242442131042
+  },
+  {
+   "product": "8000500037560",
+   "variant": "dark",
+   "false_top1": "8595229900504",
+   "false_top1_score": 0.8073380589485168
+  },
+  {
+   "product": "3175681790285",
+   "variant": "crop85",
+   "false_top1": "3175681077324",
+   "false_top1_score": 0.9004663228988647
+  },
+  {
+   "product": "3175681790285",
+   "variant": "rot12",
+   "false_top1": "3175681077324",
+   "false_top1_score": 0.8964845538139343
+  },
+  {
+   "product": "3175681790285",
+   "variant": "jpg35",
+   "false_top1": "3175681077324",
+   "false_top1_score": 0.9108729362487793
+  },
+  {
+   "product": "3175681790285",
+   "variant": "dark",
+   "false_top1": "3175681077324",
+   "false_top1_score": 0.9185647368431091
+  },
+  {
+   "product": "5900951313592",
+   "variant": "crop85",
+   "false_top1": "7622300331283",
+   "false_top1_score": 0.6760061979293823
+  },
+  {
+   "product": "5900951313592",
+   "variant": "rot12",
+   "false_top1": "8000500037560",
+   "false_top1_score": 0.685580849647522
+  },
+  {
+   "product": "5900951313592",
+   "variant": "jpg35",
+   "false_top1": "7622300331283",
+   "false_top1_score": 0.6983162760734558
+  },
+  {
+   "product": "5900951313592",
+   "variant": "dark",
+   "false_top1": "7622300331283",
+   "false_top1_score": 0.695881724357605
+  },
+  {
+   "product": "3175680012937",
+   "variant": "crop85",
+   "false_top1": "3175681077324",
+   "false_top1_score": 0.863656759262085
+  },
+  {
+   "product": "3175680012937",
+   "variant": "rot12",
+   "false_top1": "3175681077324",
+   "false_top1_score": 0.8158867955207825
+  },
+  {
+   "product": "3175680012937",
+   "variant": "jpg35",
+   "false_top1": "3175681077324",
+   "false_top1_score": 0.8353163003921509
+  },
+  {
+   "product": "3175680012937",
+   "variant": "dark",
+   "false_top1": "3175681077324",
+   "false_top1_score": 0.8478050231933594
+  },
+  {
+   "product": "3175681272941",
+   "variant": "crop85",
+   "false_top1": "3175681077324",
+   "false_top1_score": 0.8284009099006653
+  },
+  {
+   "product": "3175681272941",
+   "variant": "rot12",
+   "false_top1": "3175681077324",
+   "false_top1_score": 0.8808110952377319
+  },
+  {
+   "product": "3175681272941",
+   "variant": "jpg35",
+   "false_top1": "3175681077324",
+   "false_top1_score": 0.8712692260742188
+  },
+  {
+   "product": "3175681272941",
+   "variant": "dark",
+   "false_top1": "3175681077324",
+   "false_top1_score": 0.8757851123809814
+  },
+  {
+   "product": "8410376061789",
+   "variant": "crop85",
+   "false_top1": "3175680012937",
+   "false_top1_score": 0.7658449411392212
+  },
+  {
+   "product": "8410376061789",
+   "variant": "rot12",
+   "false_top1": "3175680012937",
+   "false_top1_score": 0.7729105949401855
+  },
+  {
+   "product": "8410376061789",
+   "variant": "jpg35",
+   "false_top1": "3175680012937",
+   "false_top1_score": 0.7797480821609497
+  },
+  {
+   "product": "8410376061789",
+   "variant": "dark",
+   "false_top1": "3175680012937",
+   "false_top1_score": 0.7905817031860352
+  },
+  {
+   "product": "8595229900504",
+   "variant": "crop85",
+   "false_top1": "3175681272941",
+   "false_top1_score": 0.8207229375839233
+  },
+  {
+   "product": "8595229900504",
+   "variant": "rot12",
+   "false_top1": "8000500037560",
+   "false_top1_score": 0.7832084894180298
+  },
+  {
+   "product": "8595229900504",
+   "variant": "jpg35",
+   "false_top1": "8000500037560",
+   "false_top1_score": 0.8103780150413513
+  },
+  {
+   "product": "8595229900504",
+   "variant": "dark",
+   "false_top1": "8000500037560",
+   "false_top1_score": 0.8121140599250793
+  },
+  {
+   "product": "7622300331283",
+   "variant": "crop85",
+   "false_top1": "5053990161669",
+   "false_top1_score": 0.6592859029769897
+  },
+  {
+   "product": "7622300331283",
+   "variant": "rot12",
+   "false_top1": "5900951313592",
+   "false_top1_score": 0.7134700417518616
+  },
+  {
+   "product": "7622300331283",
+   "variant": "jpg35",
+   "false_top1": "8000500037560",
+   "false_top1_score": 0.6803532838821411
+  },
+  {
+   "product": "7622300331283",
+   "variant": "dark",
+   "false_top1": "8000500037560",
+   "false_top1_score": 0.723103404045105
+  },
+  {
+   "product": "5053990161669",
+   "variant": "crop85",
+   "false_top1": "5201004020338",
+   "false_top1_score": 0.7590283155441284
+  },
+  {
+   "product": "5053990161669",
+   "variant": "rot12",
+   "false_top1": "5201004020338",
+   "false_top1_score": 0.7354070544242859
+  },
+  {
+   "product": "5053990161669",
+   "variant": "jpg35",
+   "false_top1": "5201004020338",
+   "false_top1_score": 0.7819840908050537
+  },
+  {
+   "product": "5053990161669",
+   "variant": "dark",
+   "false_top1": "5201004020338",
+   "false_top1_score": 0.7869786024093628
+  },
+  {
+   "product": "5060042641406",
+   "variant": "crop85",
+   "false_top1": "3497911119124",
+   "false_top1_score": 0.6514281630516052
+  },
+  {
+   "product": "5060042641406",
+   "variant": "rot12",
+   "false_top1": "3497917000518",
+   "false_top1_score": 0.7449793815612793
+  },
+  {
+   "product": "5060042641406",
+   "variant": "jpg35",
+   "false_top1": "3497917000518",
+   "false_top1_score": 0.6975706815719604
+  },
+  {
+   "product": "5060042641406",
+   "variant": "dark",
+   "false_top1": "3497917000518",
+   "false_top1_score": 0.7484499216079712
+  },
+  {
+   "product": "3497911119124",
+   "variant": "crop85",
+   "false_top1": "3497917000518",
+   "false_top1_score": 0.7454091310501099
+  },
+  {
+   "product": "3497911119124",
+   "variant": "rot12",
+   "false_top1": "3497917000518",
+   "false_top1_score": 0.7992782592773438
+  },
+  {
+   "product": "3497911119124",
+   "variant": "jpg35",
+   "false_top1": "3497917000518",
+   "false_top1_score": 0.7552741765975952
+  },
+  {
+   "product": "3497911119124",
+   "variant": "dark",
+   "false_top1": "3497917000518",
+   "false_top1_score": 0.7591023445129395
+  },
+  {
+   "product": "3497917000518",
+   "variant": "crop85",
+   "false_top1": "3497911119124",
+   "false_top1_score": 0.802362859249115
+  },
+  {
+   "product": "3497917000518",
+   "variant": "rot12",
+   "false_top1": "8595229900504",
+   "false_top1_score": 0.75065678358078
+  },
+  {
+   "product": "3497917000518",
+   "variant": "jpg35",
+   "false_top1": "8595229900504",
+   "false_top1_score": 0.761323094367981
+  },
+  {
+   "product": "3497917000518",
+   "variant": "dark",
+   "false_top1": "8595229900504",
+   "false_top1_score": 0.7717030048370361
+  },
+  {
+   "product": "4543112882783",
+   "variant": "crop85",
+   "false_top1": "5053990161669",
+   "false_top1_score": 0.6385147571563721
+  },
+  {
+   "product": "4543112882783",
+   "variant": "rot12",
+   "false_top1": "3175680012937",
+   "false_top1_score": 0.5892349481582642
+  },
+  {
+   "product": "4543112882783",
+   "variant": "jpg35",
+   "false_top1": "3175680012937",
+   "false_top1_score": 0.6304024457931519
+  },
+  {
+   "product": "4543112882783",
+   "variant": "dark",
+   "false_top1": "3175680012937",
+   "false_top1_score": 0.6348527669906616
+  },
+  {
+   "product": "3017620422003",
+   "variant": "crop85",
+   "false_top1": "5053990161669",
+   "false_top1_score": 0.5670856237411499
+  },
+  {
+   "product": "3017620422003",
+   "variant": "rot12",
+   "false_top1": "4543112882783",
+   "false_top1_score": 0.5728284120559692
+  },
+  {
+   "product": "3017620422003",
+   "variant": "jpg35",
+   "false_top1": "4543112882783",
+   "false_top1_score": 0.5856975317001343
+  },
+  {
+   "product": "3017620422003",
+   "variant": "dark",
+   "false_top1": "4543112882783",
+   "false_top1_score": 0.5963107347488403
+  }
+ ]
+}

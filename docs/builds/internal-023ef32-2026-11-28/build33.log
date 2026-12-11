@@ -1,0 +1,41 @@
+Running Gradle task 'assembleDebug'...                          
+The message received from the daemon indicates that the daemon has disappeared.
+Build request sent: Build{id=0dba583e-f25d-4da8-b280-7260e5428a3a, currentDir=/tmp/apkbuild/android}
+Attempting to read last messages from the daemon log...
+Daemon pid: 2083
+  log file: /downloads/.gradle/daemon/9.5.0/daemon-2083.out.log
+----- Last 20 lines from daemon log file - daemon-2083.out.log -----
+2026-11-28T20:07:02.823+0530 [DEBUG] [org.gradle.launcher.daemon.server.DefaultIncomingConnectionHandler] Starting executing command: Build{id=0dba583e-f25d-4da8-b280-7260e5428a3a, currentDir=/tmp/apkbuild/android} with connection: socket connection from /127.0.0.1:37467 to /127.0.0.1:53038.
+2026-11-28T20:07:02.826+0530 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] Command execution: started DaemonCommandExecution[command = Build{id=0dba583e-f25d-4da8-b280-7260e5428a3a, currentDir=/tmp/apkbuild/android}, connection = DefaultDaemonConnection: socket connection from /127.0.0.1:37467 to /127.0.0.1:53038] after 0.00245 minutes of idle
+2026-11-28T20:07:02.828+0530 [INFO] [org.gradle.launcher.daemon.server.DaemonRegistryUpdater] Marking the daemon as busy, address: [b9f23b37-1595-49fa-8902-8721f742c5c4 port:37467, addresses:[localhost/127.0.0.1]]
+2026-11-28T20:07:02.829+0530 [DEBUG] [org.gradle.launcher.daemon.registry.PersistentDaemonRegistry] Marking busy by address: [b9f23b37-1595-49fa-8902-8721f742c5c4 port:37467, addresses:[localhost/127.0.0.1]]
+2026-11-28T20:07:02.830+0530 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire exclusive lock on daemon addresses registry.
+2026-11-28T20:07:02.830+0530 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on daemon addresses registry.
+2026-11-28T20:07:02.834+0530 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on daemon addresses registry.
+2026-11-28T20:07:02.835+0530 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] resetting idle timer
+2026-11-28T20:07:02.837+0530 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] daemon is running. Sleeping until state changes.
+2026-11-28T20:07:02.837+0530 [INFO] [org.gradle.launcher.daemon.server.exec.StartBuildOrRespondWithBusy] Daemon is about to start building Build{id=0dba583e-f25d-4da8-b280-7260e5428a3a, currentDir=/tmp/apkbuild/android}. Dispatching build started information...
+2026-11-28T20:07:02.838+0530 [DEBUG] [org.gradle.launcher.daemon.server.SynchronizedDispatchConnection] thread 21: dispatching org.gradle.launcher.daemon.protocol.BuildStarted@7beef91d
+2026-11-28T20:07:02.843+0530 [DEBUG] [org.gradle.launcher.daemon.server.exec.EstablishBuildEnvironment] Configuring env variables: [PATH, DASH__SUPPRESS_ANALYTICS, ORT_INTRA_OP_NUM_THREADS, BLIS_NUM_THREADS, PIP_ROOT_USER_ACTION, GRADLE_OPTS, UV_BREAK_SYSTEM_PACKAGES, TZ, JAVA_HOME, INSTINCT_OUTER_TOOL_USE_ID, FLUTTER_ROOT, TERM, OPENBLAS_NUM_THREADS, MODAL_CLOUD_PROVIDER, MODAL_TASK_ID, ANDROID_HOME, MODAL_SANDBOX_ID, MKL_NUM_THREADS, PIP_DEFAULT_TIMEOUT, ORT_INTER_OP_NUM_THREADS, MODAL_IMAGE_ID, INSTINCT_OUTER_TOOL_USE_TIMEOUT_SECONDS, GRADLE_USER_HOME, MODAL_CONTAINER_ARGUMENTS_PATH, LOGNAME, SOURCE_DATE_EPOCH, PWD, PYTHONHASHSEED, INSTINCT_OUTER_TOOL_USE_STARTED_AT, PYTHONPATH, SSL_CERT_DIR, BASH_ENV, PIP_DISABLE_PIP_VERSION_CHECK, DASH__TOOL, DEBIAN_PRIORITY, OLDPWD, PIP_NO_CACHE_DIR, ANDROID_SDK_ROOT, USER, GIT_CONFIG_PARAMETERS, MODAL_REGION, OMP_NUM_THREADS, DEBIAN_FRONTEND, FLUTTER_ALREADY_LOCKED, SHLVL, HOME]
+2026-11-28T20:07:02.847+0530 [DEBUG] [org.gradle.launcher.daemon.server.exec.LogToClient] About to start relaying all logs to the client via the connection.
+2026-11-28T20:07:02.847+0530 [INFO] [org.gradle.launcher.daemon.server.exec.LogToClient] The client will now receive all logging from the daemon (pid: 2083). The daemon log file: /downloads/.gradle/daemon/9.5.0/daemon-2083.out.log
+2026-11-28T20:07:02.849+0530 [DEBUG] [org.gradle.launcher.daemon.server.exec.RequestStopIfSingleUsedDaemon] Requesting daemon stop after processing Build{id=0dba583e-f25d-4da8-b280-7260e5428a3a, currentDir=/tmp/apkbuild/android}
+2026-11-28T20:07:02.850+0530 [LIFECYCLE] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] Daemon will be stopped at the end of the build 
+2026-11-28T20:07:02.850+0530 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] Stop as soon as idle requested. The daemon is busy
+2026-11-28T20:07:02.850+0530 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] daemon stop has been requested. Sleeping until state changes.
+2026-11-28T20:07:02.853+0530 [DEBUG] [org.gradle.launcher.daemon.server.exec.ExecuteBuild] The daemon has started executing the build.
+2026-11-28T20:07:02.854+0530 [DEBUG] [org.gradle.launcher.daemon.server.exec.ExecuteBuild] Executing build with daemon context: DefaultDaemonContext[uid=c665216e-1e6f-43c2-acf5-d2850d6a93d8,javaHome=/downloads/jdk17,javaVersion=17,javaVendor=Eclipse Adoptium,daemonRegistryDir=/downloads/.gradle/daemon,pid=2083,idleTimeout=120000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-XX:MaxMetaspaceSize=448m,-XX:ReservedCodeCacheSize=256m,-Xmx896m,-Dfile.encoding=US-ASCII,-Duser.country=US,-Duser.language=en,-Duser.variant]----- End of the daemon log -----
+
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Gradle build daemon disappeared unexpectedly (it may have been killed or may have crashed)
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+Running Gradle task 'assembleDebug'...                             64.0s
+Gradle task assembleDebug failed with exit code 1

@@ -1,0 +1,6 @@
+NotoSansJP-Regular.ttf: subset of Noto Sans JP (variable, wght pinned 400),
+source https://github.com/google/fonts/tree/main/ofl/notosansjp (fetched 2026-11-28),
+SIL Open Font License 1.1 (see OFL-NotoSansJP.txt, license preserved as required).
+Subset = JIS joyo kanji (2136, from KANJIDIC2 grades 1-8, edrdg.org) + hiragana,
+katakana, halfwidth katakana, CJK punctuation, fullwidth forms, ASCII.
+Made with fontTools pyftsubset; GSUB/GPOS dropped (horizontal display only).

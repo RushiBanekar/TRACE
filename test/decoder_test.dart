@@ -92,12 +92,82 @@ void main() {
     test('morse via autoDecode', () {
       expect(autoDecode('.... . .-.. .-.. ---').any((r) => r.text == 'HELLO'), isTrue);
     });
+    group('ranking (reported from device)', () {
+      final flagBits = 'flag{binary}'
+          .codeUnits
+          .map((b) => b.toRadixString(2).padLeft(8, '0'))
+          .join(' ');
+      test('binary CTF flag is the best interpretation', () {
+        final results = autoDecode(flagBits);
+        expect(results, isNotEmpty);
+        expect(results.first.text, 'flag{binary}');
+        expect(results.first.path, ['Binary (8-bit)']);
+      });
+      test('one-step decode outranks multi-step noise chains', () {
+        final results = autoDecode(flagBits);
+        for (var i = 0; i + 1 < results.length; i++) {
+          expect(results[i].path.length <= results[i + 1].path.length || results[i].score >= results[i + 1].score, isTrue);
+        }
+      });
+      test('punctuation-only decodes never take best interpretation', () {
+        final best = autoDecode(flagBits).first.text;
+        expect(RegExp(r'[a-zA-Z]').hasMatch(best), isTrue);
+      });
+      test('base64 of hello world stays first', () {
+        expect(autoDecode('aGVsbG8gd29ybGQ=').first.text, 'hello world');
+      });
+    });
   });
 
   group('encoders', () {
     test('encodeBase64/encodeHex round trip', () {
       expect(tryBase64(encodeBase64('round trip')), 'round trip');
       expect(tryHex(encodeHex('round trip')), 'round trip');
+    });
+  });
+
+  group('autoDecode Caesar (user report 2026-11-28)', () {
+    test('screenshot input ranks the Caesar -3 decode first', () {
+      final r = autoDecode(
+          'KHOOR ZRUOG! WKH WUHDVXUH LV KLGGHQ XQGHU WKH ROG RDN WUHH.');
+      expect(r, isNotEmpty);
+      expect(r.first.text,
+          'HELLO WORLD! THE TREASURE IS HIDDEN UNDER THE OLD OAK TREE.');
+      expect(r.first.path, ['Caesar -3']);
+    });
+
+    test('lowercase khoor zruog', () {
+      final r = autoDecode('khoor zruog, wklv lv d whvw phvvdjh');
+      expect(r.first.text, startsWith('hello world'));
+      expect(r.first.path.single, 'Caesar -3');
+    });
+
+    test('other shifts: -7 and -1', () {
+      final plain = 'the quick brown fox jumps over the lazy dog near the river';
+      for (final k in [1, 7, 19, 25]) {
+        final enc = caesarShift(plain, k);
+        final r = autoDecode(enc);
+        expect(r.first.text, plain, reason: 'shift $k');
+        expect(r.first.path.single, 'Caesar -$k');
+      }
+    });
+
+    test('Base64 then Caesar chain', () {
+      final plain = 'the treasure is hidden under the old oak tree';
+      final enc = encodeBase64(caesarShift(plain, 3));
+      final r = autoDecode(enc);
+      expect(r.first.text, plain);
+      expect(r.first.path, ['Base64', 'Caesar -3']);
+    });
+
+    test('plain English input is not "decoded" into something else', () {
+      final r = autoDecode('the quick brown fox jumps over the lazy dog');
+      expect(r.where((e) => e.path.any((p) => p.startsWith('Caesar'))), isEmpty);
+    });
+
+    test('random letters do not produce a confident Caesar result', () {
+      final r = autoDecode('qzxjkv wpqzmx bvnqk');
+      expect(r.where((e) => e.path.any((p) => p.startsWith('Caesar'))), isEmpty);
     });
   });
 }

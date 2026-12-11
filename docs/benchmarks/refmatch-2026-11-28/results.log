@@ -1,0 +1,28 @@
+/tmp/emb_env/PIL/Image.py:1136: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+ABSTAIN threshold (a-priori): 0.3
+
+=== USER BOTTLE full (Milton per user, NOT in catalog)
+  0.650  Termoverken flask (CC BY-SA 4.0, Commons)
+  0.499  Tupperware (CC BY-SA 3.0, Commons: Tupperware plastic containers.jpeg)
+  0.442  vacuum flask collection (CC BY-SA 3.0, Commons)
+  -> top candidate above threshold (similarity 0.650, NOT a probability of correctness)
+
+=== USER BOTTLE label crop (Milton worn sticker)
+  0.680  Termoverken flask (CC BY-SA 4.0, Commons)
+  0.496  Tupperware (CC BY-SA 3.0, Commons: Tupperware plastic containers.jpeg)
+  0.437  vacuum flask collection (CC BY-SA 3.0, Commons)
+  -> top candidate above threshold (similarity 0.680, NOT a probability of correctness)
+
+=== USER SNACK box (non-bottle unknown)
+  0.543  vacuum flask collection (CC BY-SA 3.0, Commons)
+  0.434  Tupperware (CC BY-SA 3.0, Commons: Tupperware plastic containers.jpeg)
+  0.390  Termoverken flask (CC BY-SA 4.0, Commons)
+  -> top candidate above threshold (similarity 0.543, NOT a probability of correctness)
+
+=== HOLDOUT Tupperware bowl (CC BY-SA 4.0, positive control)
+  0.428  vacuum flask collection (CC BY-SA 3.0, Commons)
+  0.350  Borosil logo (PD, Commons: Borosil Logo.svg)
+  0.343  Tupperware (CC BY-SA 3.0, Commons: Tupperware plastic containers.jpeg)
+  -> top candidate above threshold (similarity 0.428, NOT a probability of correctness)
+

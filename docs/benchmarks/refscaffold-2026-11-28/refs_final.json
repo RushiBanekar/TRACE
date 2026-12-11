@@ -1,0 +1,128 @@
+[
+ {
+  "code": "3175681077324",
+  "name": "Biscuit chocolat saveur amande",
+  "cat": "chocolate+biscuit",
+  "img": "https://images.openfoodfacts.org/images/products/317/568/107/7324/front_fr.110.400.jpg",
+  "file": "img/3175681077324.jpg"
+ },
+ {
+  "code": "8410376059373",
+  "name": "Gullon ostya Kaka\u00f3 60g",
+  "cat": "chocolate+biscuit",
+  "img": "https://images.openfoodfacts.org/images/products/841/037/605/9373/front_en.51.400.jpg",
+  "file": "img/8410376059373.jpg"
+ },
+ {
+  "code": "8410376037784",
+  "name": "Sandwich Zero Sin Az\u00facares",
+  "cat": "chocolate+biscuit",
+  "img": "https://images.openfoodfacts.org/images/products/841/037/603/7784/front_es.130.400.jpg",
+  "file": "img/8410376037784.jpg"
+ },
+ {
+  "code": "5201004020338",
+  "name": "Caprice",
+  "cat": "chocolate+biscuit",
+  "img": "https://images.openfoodfacts.org/images/products/520/100/402/0338/front_en.137.400.jpg",
+  "file": "img/5201004020338.jpg"
+ },
+ {
+  "code": "8000500037560",
+  "name": "bueno",
+  "cat": "chocolate+biscuit",
+  "img": "https://images.openfoodfacts.org/images/products/800/050/003/7560/front_en.298.400.jpg",
+  "file": "img/8000500037560.jpg"
+ },
+ {
+  "code": "3175681790285",
+  "name": "S\u00e9same Chocolat",
+  "cat": "chocolate+biscuit",
+  "img": "https://images.openfoodfacts.org/images/products/317/568/179/0285/front_fr.71.400.jpg",
+  "file": "img/3175681790285.jpg"
+ },
+ {
+  "code": "5900951313592",
+  "name": "Twix",
+  "cat": "chocolate+biscuit",
+  "img": "https://images.openfoodfacts.org/images/products/590/095/131/3592/front_en.478.400.jpg",
+  "file": "img/5900951313592.jpg"
+ },
+ {
+  "code": "3175680012937",
+  "name": "Biscuit chocolat noir",
+  "cat": "chocolate+biscuit",
+  "img": "https://images.openfoodfacts.org/images/products/317/568/001/2937/front_fr.89.400.jpg",
+  "file": "img/3175680012937.jpg"
+ },
+ {
+  "code": "3175681272941",
+  "name": "Gerble - Organic Chocolate Cookie Flavored w/ Banana, 132g (4.7oz)",
+  "cat": "chocolate+biscuit",
+  "img": "https://images.openfoodfacts.org/images/products/317/568/127/2941/front_fr.46.400.jpg",
+  "file": "img/3175681272941.jpg"
+ },
+ {
+  "code": "8410376061789",
+  "name": "GLuTEN FREE Sandwich Chocolate",
+  "cat": "chocolate+biscuit",
+  "img": "https://images.openfoodfacts.org/images/products/841/037/606/1789/front_en.69.400.jpg",
+  "file": "img/8410376061789.jpg"
+ },
+ {
+  "code": "8595229900504",
+  "name": "M\u00fcsli oat biscuits",
+  "cat": "chocolate+biscuit",
+  "img": "https://images.openfoodfacts.org/images/products/859/522/990/0504/front_en.14.400.jpg",
+  "file": "img/8595229900504.jpg"
+ },
+ {
+  "code": "7622300331283",
+  "name": "\u0412\u0430\u0444\u043b\u0430 \u041c\u041e\u0420\u0415\u041d\u0418 maxx",
+  "cat": "chocolate+biscuit",
+  "img": "https://images.openfoodfacts.org/images/products/762/230/033/1283/front_en.62.400.jpg",
+  "file": "img/7622300331283.jpg"
+ },
+ {
+  "code": "5053990161669",
+  "name": "Paprika Chips",
+  "cat": "potato+chips",
+  "img": "https://images.openfoodfacts.org/images/products/505/399/016/1669/front_en.256.400.jpg",
+  "file": "img/5053990161669.jpg"
+ },
+ {
+  "code": "5060042641406",
+  "name": "Sea salt & cider vinegar",
+  "cat": "potato+chips",
+  "img": "https://images.openfoodfacts.org/images/products/506/004/264/1406/front_en.254.400.jpg",
+  "file": "img/5060042641406.jpg"
+ },
+ {
+  "code": "3497911119124",
+  "name": "Chips Craquante Sel Brets",
+  "cat": "potato+chips",
+  "img": "https://images.openfoodfacts.org/images/products/349/791/111/9124/front_en.87.400.jpg",
+  "file": "img/3497911119124.jpg"
+ },
+ {
+  "code": "3497917000518",
+  "name": "Ch\u00e8vre piment d'Espelette",
+  "cat": "potato+chips",
+  "img": "https://images.openfoodfacts.org/images/products/349/791/700/0518/front_en.208.400.jpg",
+  "file": "img/3497917000518.jpg"
+ },
+ {
+  "code": "4543112882783",
+  "name": "Chocobi Star Shaped Chocolate Biscuit",
+  "cat": "verified",
+  "img": "https://images.openfoodfacts.org/images/products/454/311/288/2783/front_fr.25.400.jpg",
+  "file": "img/4543112882783.jpg"
+ },
+ {
+  "code": "3017620422003",
+  "name": "Nutella",
+  "cat": "verified",
+  "img": "https://images.openfoodfacts.org/images/products/301/762/042/2003/front_en.879.400.jpg",
+  "file": "img/3017620422003.jpg"
+ }
+]

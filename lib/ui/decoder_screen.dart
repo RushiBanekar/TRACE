@@ -29,6 +29,14 @@ class _DecoderScreenState extends State<DecoderScreen> {
     });
   }
 
+  void _clear() {
+    setState(() {
+      _controller.clear();
+      _results = [];
+      _ran = false;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -42,7 +50,7 @@ class _DecoderScreenState extends State<DecoderScreen> {
               controller: _controller,
               maxLines: 4,
               style: const TextStyle(
-                fontFamily: 'JetBrainsMono',
+                fontFamily: 'JetBrainsMono', fontFamilyFallback: kJpFallback,
                 color: HackerColors.text,
                 fontSize: 13,
               ),
@@ -52,21 +60,37 @@ class _DecoderScreenState extends State<DecoderScreen> {
               onSubmitted: (_) => _run(),
             ),
             const SizedBox(height: 10),
-            Align(
-              alignment: Alignment.centerRight,
-              child: OutlinedButton(
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: HackerColors.primary,
-                  side: const BorderSide(color: HackerColors.primary),
-                  textStyle: const TextStyle(
-                    fontFamily: 'JetBrainsMono',
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 1.5,
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                OutlinedButton(
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: HackerColors.muted,
+                    side: const BorderSide(color: HackerColors.border),
+                    textStyle: const TextStyle(
+                      fontFamily: 'JetBrainsMono', fontFamilyFallback: kJpFallback,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: 1.5,
+                    ),
                   ),
+                  onPressed: _clear,
+                  child: const Text('[ CLEAR ]'),
                 ),
-                onPressed: _run,
-                child: const Text('[ RUN ]'),
-              ),
+                const SizedBox(width: 10),
+                OutlinedButton(
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: HackerColors.primary,
+                    side: const BorderSide(color: HackerColors.primary),
+                    textStyle: const TextStyle(
+                      fontFamily: 'JetBrainsMono', fontFamilyFallback: kJpFallback,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: 1.5,
+                    ),
+                  ),
+                  onPressed: _run,
+                  child: const Text('[ RUN ]'),
+                ),
+              ],
             ),
             const SizedBox(height: 12),
             const Divider(),
@@ -76,7 +100,7 @@ class _DecoderScreenState extends State<DecoderScreen> {
                 child: Text(
                   '// no encoding recognized - looks like plain text',
                   style: TextStyle(
-                    fontFamily: 'JetBrainsMono',
+                    fontFamily: 'JetBrainsMono', fontFamilyFallback: kJpFallback,
                     color: HackerColors.muted,
                     fontSize: 12,
                   ),
@@ -88,7 +112,7 @@ class _DecoderScreenState extends State<DecoderScreen> {
                 child: Text(
                   'BEST INTERPRETATION - unverified, sanity-check it',
                   style: TextStyle(
-                    fontFamily: 'JetBrainsMono',
+                    fontFamily: 'JetBrainsMono', fontFamilyFallback: kJpFallback,
                     color: HackerColors.label,
                     fontSize: 11,
                     letterSpacing: 0.5,
@@ -107,7 +131,7 @@ class _DecoderScreenState extends State<DecoderScreen> {
                     title: Text(
                       'all candidates (${_results.length - 1} more, unverified)',
                       style: const TextStyle(
-                        fontFamily: 'JetBrainsMono',
+                        fontFamily: 'JetBrainsMono', fontFamilyFallback: kJpFallback,
                         color: HackerColors.label,
                         fontSize: 12,
                       ),
@@ -146,7 +170,7 @@ class _ResultCard extends StatelessWidget {
           Text(
             result.path.join(' -> '),
             style: const TextStyle(
-              fontFamily: 'JetBrainsMono',
+              fontFamily: 'JetBrainsMono', fontFamilyFallback: kJpFallback,
               color: HackerColors.label,
               fontSize: 11.5,
             ),
@@ -155,7 +179,7 @@ class _ResultCard extends StatelessWidget {
           SelectableText(
             result.text,
             style: const TextStyle(
-              fontFamily: 'JetBrainsMono',
+              fontFamily: 'JetBrainsMono', fontFamilyFallback: kJpFallback,
               color: HackerColors.primary,
               fontSize: 13.5,
               height: 1.4,

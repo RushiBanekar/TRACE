@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
+import '../core/username_search.dart';
 import 'decoder_screen.dart';
+import 'dossier_hub_screen.dart';
+import 'forensics_screen.dart';
 import 'theme.dart';
 
-/// Console dashboard in the layout of Rushi's reference design:
-/// status header, 2x2 module grid, event log card, bottom nav.
-/// Simplified to the app's real modules; statuses are honest.
+/// Home: header plus the three working modules.
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
 
@@ -13,86 +15,46 @@ class DashboardScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Column(
+        child: ListView(
+          padding: const EdgeInsets.all(14),
           children: [
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.all(14),
-                children: [
-                  const _Header(),
-                  const SizedBox(height: 14),
-                  const PromptHeader('tactical modules'),
-                  const SizedBox(height: 8),
-                  GridView.count(
-                    crossAxisCount: 2,
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    mainAxisSpacing: 10,
-                    crossAxisSpacing: 10,
-                    childAspectRatio: 1.05,
-                    children: [
-                      _ModuleTile(
-                        glyph: '[/]',
-                        name: 'DECODER',
-                        desc: 'Base64, hex, morse, caesar, chain decode',
-                        status: 'READY',
-                        statusColor: HackerColors.primary,
-                        onTap: () => Navigator.of(context).push(
-                          MaterialPageRoute(
-                              builder: (_) => const DecoderScreen()),
-                        ),
-                      ),
-                      const _ModuleTile(
-                        glyph: '<*>',
-                        name: 'FORENSICS',
-                        desc: 'Magic bytes, strings, bit planes, LSB',
-                        status: 'ENGINE',
-                        statusColor: HackerColors.muted,
-                      ),
-                      const _ModuleTile(
-                        glyph: '(#)',
-                        name: 'EVIDENCE',
-                        desc: 'SHA-256 log, append-only record',
-                        status: 'ENGINE',
-                        statusColor: HackerColors.muted,
-                      ),
-                      const _ModuleTile(
-                        glyph: '[?]',
-                        name: 'DOSSIER',
-                        desc: 'Person search across platforms',
-                        status: 'V3',
-                        statusColor: HackerColors.muted,
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 14),
-                  const _EventLogCard(),
-                ],
+            const _Header(),
+            const SizedBox(height: 16),
+            _Module(
+              glyph: '[/]',
+              name: 'DECODER',
+              desc: 'Base64, hex, morse, caesar, chain decode',
+              status: 'READY',
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const DecoderScreen()),
               ),
             ),
-            const _BottomNav(active: 0),
+            const SizedBox(height: 12),
+            _Module(
+              glyph: '<*>',
+              name: 'FORENSICS',
+              desc: 'Magic bytes, strings, bit planes, LSB, image metadata',
+              status: 'READY',
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const ForensicsScreen()),
+              ),
+            ),
+            const SizedBox(height: 12),
+            _Module(
+              glyph: '[?]',
+              name: 'DOSSIER',
+              desc: 'Name, email and username lookup, saved reports',
+              status: 'BETA',
+              onTap: () async {
+                final nav = Navigator.of(context);
+                final catalog = SiteCatalog.parse(await rootBundle
+                    .loadString('assets/username/sites.json'));
+                nav.push(MaterialPageRoute(
+                    builder: (_) => DossierHubScreen(catalog: catalog)));
+              },
+            ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _Glyph extends StatelessWidget {
-  const _Glyph(this.text, {this.color = HackerColors.primary});
-
-  final String text;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      text,
-      style: TextStyle(
-        fontFamily: 'JetBrainsMono',
-        color: color,
-        fontSize: 14,
-        fontWeight: FontWeight.w700,
       ),
     );
   }
@@ -103,35 +65,36 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      decoration: BoxDecoration(
-        color: HackerColors.surface,
-        border: Border.all(color: HackerColors.border),
-      ),
-      child: const Row(
+    return const HudPanel(
+      padding: EdgeInsets.symmetric(horizontal: 14, vertical: 18),
+      child: Column(
         children: [
-          const _Glyph('>_'),
-          SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              'WORKBENCH // CONSOLE',
-              style: TextStyle(
-                fontFamily: 'JetBrainsMono',
-                color: HackerColors.text,
-                fontSize: 14,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 1,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SizedBox(width: 64, height: 64, child: RadarMark()),
+              SizedBox(width: 14),
+              Text(
+                'TRACE',
+                key: Key('app-title'),
+                style: TextStyle(
+                  fontFamily: 'JetBrainsMono',
+                  color: HackerColors.primary,
+                  fontSize: 34,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 8,
+                ),
               ),
-            ),
+            ],
           ),
+          SizedBox(height: 8),
           Text(
-            'LOCAL',
+            '// SCAN. LOCATE. TRACE.',
             style: TextStyle(
               fontFamily: 'JetBrainsMono',
-              color: HackerColors.primary,
+              color: HackerColors.accent,
               fontSize: 11,
-              letterSpacing: 1,
+              letterSpacing: 3,
             ),
           ),
         ],
@@ -140,172 +103,95 @@ class _Header extends StatelessWidget {
   }
 }
 
-class _ModuleTile extends StatelessWidget {
-  const _ModuleTile({
+/// The TRACE radar logo, drawn as vectors (same geometry as the launcher icon).
+class RadarMark extends StatelessWidget {
+  const RadarMark({super.key});
+
+  @override
+  Widget build(BuildContext context) =>
+      const RepaintBoundary(child: CustomPaint(painter: _RadarPainter()));
+}
+
+class _RadarPainter extends CustomPainter {
+  const _RadarPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final k = size.shortestSide / 2 / 185;
+    final c = size.center(Offset.zero);
+    Paint stroke(Color col, double w) => Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = (w * k).clamp(1.2, 99)
+      ..color = col;
+    const dim = HackerColors.border;
+    canvas.drawCircle(c, 170 * k, stroke(HackerColors.primary, 6));
+    canvas.drawCircle(c, 115 * k, stroke(dim, 5));
+    canvas.drawCircle(c, 60 * k, stroke(dim, 5));
+    canvas.drawLine(c - Offset(185 * k, 0), c + Offset(185 * k, 0), stroke(dim, 4));
+    canvas.drawLine(c - Offset(0, 185 * k), c + Offset(0, 185 * k), stroke(dim, 4));
+    final rect = Rect.fromCircle(center: c, radius: 170 * k);
+    double rad(double d) => d * 3.14159265 / 180;
+    for (final (a0, col) in [
+      (-70.0, const Color(0xFF145C62)),
+      (-45.0, const Color(0xFF1C8C8A)),
+      (-28.0, HackerColors.primary),
+    ]) {
+      canvas.drawArc(rect, rad(a0), rad(-20 - a0), true, Paint()..color = col);
+    }
+    final fill = Paint();
+    canvas.drawCircle(c + Offset(80 * k, -95 * k), 16 * k, fill..color = HackerColors.accent);
+    canvas.drawCircle(c, 9 * k, fill..color = HackerColors.primary);
+  }
+
+  @override
+  bool shouldRepaint(_RadarPainter old) => false;
+}
+
+class _Module extends StatelessWidget {
+  const _Module({
     required this.glyph,
     required this.name,
     required this.desc,
     required this.status,
-    required this.statusColor,
-    this.onTap,
+    required this.onTap,
   });
 
   final String glyph;
   final String name;
   final String desc;
   final String status;
-  final Color statusColor;
-  final VoidCallback? onTap;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: HackerColors.surface,
-      shape: const RoundedRectangleBorder(
-        side: BorderSide(color: HackerColors.border),
-      ),
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(10),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  _Glyph(glyph),
-                  const Spacer(),
-                  Text(
-                    status,
-                    style: TextStyle(
-                      fontFamily: 'JetBrainsMono',
-                      color: statusColor,
-                      fontSize: 10,
-                      letterSpacing: 1,
-                    ),
-                  ),
-                ],
-              ),
-              const Spacer(),
-              Text(
-                name,
-                style: const TextStyle(
-                  fontFamily: 'JetBrainsMono',
-                  color: HackerColors.text,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.5,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                desc,
-                style: const TextStyle(
-                  fontFamily: 'JetBrainsMono',
-                  color: HackerColors.muted,
-                  fontSize: 10.5,
-                  height: 1.35,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _EventLogCard extends StatelessWidget {
-  const _EventLogCard();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: HackerColors.surface,
-        border: Border.all(color: HackerColors.border),
-      ),
-      child: const Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const _Glyph('=]'),
-              SizedBox(width: 8),
-              Text(
-                'EVENT_LOG // EVIDENCE',
-                style: TextStyle(
-                  fontFamily: 'JetBrainsMono',
-                  color: HackerColors.text,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 10),
-          Text(
-            '// no evidence logged yet - analyzed\n'
-            '// files will be fingerprinted here',
-            style: TextStyle(
-              fontFamily: 'JetBrainsMono',
-              color: HackerColors.muted,
-              fontSize: 11,
-              height: 1.5,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _BottomNav extends StatelessWidget {
-  const _BottomNav({required this.active});
-
-  final int active;
-
-  static const _items = [
-    ('>_', 'CONSOLE'),
-    ('[/]', 'DECODER'),
-    ('<*>', 'FORENSICS'),
-    ('[?]', 'DOSSIER'),
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        color: HackerColors.surface,
-        border: Border(top: BorderSide(color: HackerColors.border)),
-      ),
-      padding: const EdgeInsets.symmetric(vertical: 8),
+    return HudPanel(
+      title: name,
+      trailing: status,
+      onTap: onTap,
+      padding: const EdgeInsets.fromLTRB(14, 14, 14, 18),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          for (var i = 0; i < _items.length; i++)
-            Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                _Glyph(
-                  _items[i].$1,
-                  color: i == active ? HackerColors.primary : HackerColors.muted,
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  _items[i].$2,
-                  style: TextStyle(
-                    fontFamily: 'JetBrainsMono',
-                    fontSize: 9,
-                    letterSpacing: 1,
-                    color:
-                        i == active ? HackerColors.primary : HackerColors.muted,
-                  ),
-                ),
-              ],
+          Text(
+            glyph,
+            style: const TextStyle(
+              fontFamily: 'JetBrainsMono',
+              color: HackerColors.accent,
+              fontSize: 26,
+              fontWeight: FontWeight.w700,
             ),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Text(
+              desc,
+              style: const TextStyle(
+                fontFamily: 'JetBrainsMono',
+                color: HackerColors.text,
+                fontSize: 12,
+                height: 1.45,
+              ),
+            ),
+          ),
         ],
       ),
     );

@@ -1,0 +1,20 @@
+/tmp/ocrbench/run.py:19: UserWarning: `lang` and `ocr_version` will be ignored when model names or model directories are not `None`.
+  ocr = PaddleOCR(text_detection_model_name='PP-OCRv5_mobile_det',
+[32mCreating model: ('PP-OCRv5_mobile_det', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `/home/sandbox/.paddlex/official_models/PP-OCRv5_mobile_det`.[0m
+/tmp/pp_env/paddle/utils/cpp_extension/extension_utils.py:712: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+[32mCreating model: ('PP-OCRv5_mobile_rec', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `/home/sandbox/.paddlex/official_models/PP-OCRv5_mobile_rec`.[0m
+=== snack en-mobile: 9 lines, 2.4s ===
+0.507  天SF
+0.950  Tohato
+0.945  BANDAI NAMCO
+0.305  爱
+0.866  チョコレート味
+0.765  加
+0.887  おやつはチョコビ
+0.000  
+0.984  BAN
+=== bottle en-mobile: 1 lines, 1.3s ===
+0.133  博

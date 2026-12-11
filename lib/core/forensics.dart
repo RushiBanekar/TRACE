@@ -1,4 +1,4 @@
-/// Workbench image-forensics core: pure byte-level analysis.
+/// TRACE image-forensics core: pure byte-level analysis.
 /// Ported from the tested JavaScript prototype. No I/O, no Flutter imports.
 library;
 
@@ -46,10 +46,14 @@ String? magicName(List<int> bytes) {
 
 /// Extracts readable ASCII text runs (metadata, comments, hidden notes).
 /// Keeps runs of at least [minLen] containing at least two letters.
+/// For JPEGs the scan stops where the compressed image data begins (the
+/// SOS segment): strings inside compressed pixel data are random noise,
+/// and metadata lives in the header segments before it.
 List<String> extractStrings(List<int> bytes, {int minLen = 5, int maxOut = 300, int scanLimit = 4 * 1024 * 1024}) {
+  final end = _meaningfulScanEnd(bytes);
   final out = <String>[];
   final cur = StringBuffer();
-  final limit = bytes.length < scanLimit ? bytes.length : scanLimit;
+  final limit = end < scanLimit ? end : scanLimit;
   for (var i = 0; i < limit; i++) {
     final b = bytes[i];
     if (b >= 32 && b < 127) {
@@ -63,6 +67,23 @@ List<String> extractStrings(List<int> bytes, {int minLen = 5, int maxOut = 300, 
   if (cur.length >= minLen) out.add(cur.toString());
   final good = out.where((s) => RegExp(r'[A-Za-z].*[A-Za-z]').hasMatch(s)).toList();
   return good.take(maxOut).toList();
+}
+
+/// Offset where meaningful text ends: for JPEG, the start of the entropy-
+/// coded scan data; for anything else, the whole file.
+int _meaningfulScanEnd(List<int> b) {
+  if (b.length < 4 || b[0] != 0xFF || b[1] != 0xD8) return b.length;
+  var pos = 2;
+  while (pos + 4 <= b.length) {
+    if (b[pos] != 0xFF) return b.length;
+    final marker = b[pos + 1];
+    if (marker == 0xDA) return pos; // start of scan: compressed data follows
+    if (marker == 0xD9) return pos;
+    final len = (b[pos + 2] << 8) | b[pos + 3];
+    if (len < 2 || pos + 2 + len > b.length) return b.length;
+    pos += 2 + len;
+  }
+  return b.length;
 }
 
 /// Classic hex+ASCII dump of the first [max] bytes.
@@ -123,4 +144,270 @@ String? longestPrintableRun(String text, {int minRun = 10}) {
   if (runs.isEmpty) return null;
   runs.sort((a, b) => b.length.compareTo(a.length));
   return runs.first;
+}
+
+// ---------- whole-file report (pure: bytes in, report out) ----------
+
+class ForensicsReport {
+  final String fileName;
+  final int sizeBytes;
+  final String? magic; // detected type from leading bytes, null = unknown
+  final String extension; // lowercased, '' when absent
+  final bool extensionMismatch;
+  final String identityNote;
+  final List<String> strings;
+  final int totalStrings;
+  final String hexPreview;
+  final bool pixelsScanned;
+  final String? lsbMessage;
+  final String stegoNote;
+  final ExifData exif;
+  ForensicsReport({
+    required this.fileName,
+    required this.sizeBytes,
+    required this.magic,
+    required this.extension,
+    required this.extensionMismatch,
+    required this.identityNote,
+    required this.strings,
+    required this.totalStrings,
+    required this.hexPreview,
+    required this.pixelsScanned,
+    required this.lsbMessage,
+    required this.stegoNote,
+    required this.exif,
+  });
+}
+
+/// Maps common extensions to the magic-signature family they should carry.
+const Map<String, String> _extFamilies = {
+  'jpg': 'JPEG', 'jpeg': 'JPEG', 'png': 'PNG', 'gif': 'GIF', 'bmp': 'BMP',
+  'pdf': 'PDF', 'zip': 'ZIP', 'docx': 'ZIP', 'xlsx': 'ZIP', 'apk': 'ZIP',
+  'gz': 'GZIP', 'mp3': 'MP3', 'exe': 'Windows', 'webp': 'RIFF', 'wav': 'RIFF',
+  'avi': 'RIFF', 'rar': 'RAR', '7z': '7-Zip', 'mp4': 'MP4/MOV', 'mov': 'MP4/MOV',
+  'sqlite': 'SQLite', 'db': 'SQLite',
+};
+
+/// Byte-level report for one file. [rgba] is decoded RGBA pixels when the
+/// caller could decode the image; without it, stego checks are skipped.
+ForensicsReport analyzeFileBytes(String fileName, List<int> bytes, {List<int>? rgba}) {
+  final magic = magicName(bytes);
+  final ext = fileName.contains('.')
+      ? fileName.split('.').last.toLowerCase()
+      : '';
+  final expected = _extFamilies[ext];
+  var mismatch = false;
+  String note;
+  if (magic == null) {
+    note = ext.isEmpty
+        ? 'No common file signature found in the leading bytes.'
+        : 'Bytes carry no common .$ext signature - could be raw, truncated, or disguised.';
+  } else if (expected != null && !magic.startsWith(expected)) {
+    mismatch = true;
+    note = 'MISMATCH: named .$ext but bytes say $magic. Renamed or disguised file.';
+  } else if (expected != null) {
+    note = 'Extension matches the bytes: $magic.';
+  } else {
+    note = 'Bytes say: $magic.';
+  }
+
+  final allStrings = extractStrings(bytes);
+  final shown = allStrings.take(40).toList();
+
+  String? lsb;
+  String stego;
+  if (rgba != null && rgba.length >= 4 * 64) {
+    lsb = longestPrintableRun(lsbStream(rgba));
+    stego = lsb != null
+        ? 'Readable text found in RGB least-significant bits - consistent with simple LSB hiding, verify by eye.'
+        : 'No readable message in the RGB least-significant bits scanned. This checks simple LSB hiding only - it does not rule out steganography.';
+  } else {
+    stego = 'Pixel-level stego check skipped - could not decode pixels from this file.';
+  }
+
+  return ForensicsReport(
+    fileName: fileName,
+    sizeBytes: bytes.length,
+    magic: magic,
+    extension: ext,
+    extensionMismatch: mismatch,
+    identityNote: note,
+    strings: shown,
+    totalStrings: allStrings.length,
+    hexPreview: hexDump(bytes),
+    pixelsScanned: rgba != null && rgba.length >= 4 * 64,
+    lsbMessage: lsb,
+    stegoNote: stego,
+    exif: parseExif(bytes),
+  );
+}
+
+// ---------- EXIF metadata (structured JPEG APP1/TIFF parsing) ----------
+
+class ExifData {
+  final Map<String, String> tags; // friendly name -> value
+  final double? gpsLat;
+  final double? gpsLon;
+  final bool present;
+  ExifData(this.tags, this.gpsLat, this.gpsLon) : present = tags.isNotEmpty;
+  static final empty = ExifData(const {}, null, null);
+}
+
+/// Parses EXIF from JPEG bytes (APP1 -> TIFF IFDs). Extracts device make/
+/// model, software, datetimes, orientation and GPS position when present.
+/// Self-reported data: cameras/apps write it, editors can change or strip it.
+ExifData parseExif(List<int> bytes) {
+  try {
+    return _parseExif(bytes);
+  } catch (_) {
+    return ExifData.empty;
+  }
+}
+
+ExifData _parseExif(List<int> b) {
+  if (b.length < 4 || b[0] != 0xFF || b[1] != 0xD8) return ExifData.empty;
+  // Walk JPEG segments looking for APP1 (0xFFE1) with the Exif header.
+  var pos = 2;
+  while (pos + 4 <= b.length) {
+    if (b[pos] != 0xFF) return ExifData.empty;
+    final marker = b[pos + 1];
+    if (marker == 0xDA || marker == 0xD9) return ExifData.empty; // SOS/EOI
+    final len = (b[pos + 2] << 8) | b[pos + 3];
+    if (len < 2 || pos + 2 + len > b.length) return ExifData.empty;
+    if (marker == 0xE1 &&
+        len >= 8 &&
+        b[pos + 4] == 0x45 && // E
+        b[pos + 5] == 0x78 && // x
+        b[pos + 6] == 0x69 && // i
+        b[pos + 7] == 0x66 && // f
+        b[pos + 8] == 0 &&
+        b[pos + 9] == 0) {
+      return _parseTiff(b, pos + 10, pos + 2 + len);
+    }
+    pos += 2 + len;
+  }
+  return ExifData.empty;
+}
+
+/// Parse a raw TIFF block (as embedded in PNG eXIf / WebP EXIF chunks).
+ExifData parseTiffBytes(List<int> bytes) {
+  try {
+    return _parseTiff(bytes, 0, bytes.length);
+  } catch (_) {
+    return ExifData.empty;
+  }
+}
+
+ExifData _parseTiff(List<int> b, int tiff, int end) {
+  final le = b[tiff] == 0x49 && b[tiff + 1] == 0x49; // 'II' little-endian
+  if (!le && !(b[tiff] == 0x4D && b[tiff + 1] == 0x4D)) return ExifData.empty;
+  int u16(int o) =>
+      le ? b[o] | (b[o + 1] << 8) : (b[o] << 8) | b[o + 1];
+  int u32(int o) => le
+      ? b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)
+      : (b[o] << 24) | (b[o + 1] << 16) | (b[o + 2] << 8) | b[o + 3];
+
+  String ascii(int off, int count) {
+    final chars = <int>[];
+    for (var i = 0; i < count && tiff + off + i < end; i++) {
+      final c = b[tiff + off + i];
+      if (c == 0) break;
+      if (c < 32 || c > 126) return '';
+      chars.add(c);
+    }
+    return String.fromCharCodes(chars).trim();
+  }
+
+  final tags = <String, String>{};
+  double? lat, lon;
+
+  void readIfd(int ifdOff, Map<int, String> names, {String? prefix}) {
+    if (ifdOff <= 0 || tiff + ifdOff + 2 > end) return;
+    final count = u16(tiff + ifdOff);
+    for (var i = 0; i < count; i++) {
+      final e = tiff + ifdOff + 2 + i * 12;
+      if (e + 12 > end) return;
+      final tag = u16(e);
+      final type = u16(e + 2);
+      final n = u32(e + 4);
+      final name = names[tag];
+      if (name == null) continue;
+      String? value;
+      if (type == 2) {
+        // ASCII: <=4 bytes inline, else at offset
+        value = n <= 4
+            ? ascii(e + 8 - tiff, n)
+            : ascii(u32(e + 8), n);
+      } else if (type == 3 && n == 1) {
+        value = '${u16(e + 8)}';
+      } else if (type == 4 && n == 1) {
+        value = '${u32(e + 8)}';
+      }
+      if (value != null && value.isNotEmpty) tags[name] = value;
+    }
+  }
+
+  // Sub-IFD pointers live in IFD0.
+  int subPtr(int wantedTag) {
+    final ifd0 = u32(tiff + 4);
+    if (tiff + ifd0 + 2 > end) return 0;
+    final count = u16(tiff + ifd0);
+    for (var i = 0; i < count; i++) {
+      final e = tiff + ifd0 + 2 + i * 12;
+      if (e + 12 > end) return 0;
+      if (u16(e) == wantedTag && u16(e + 2) == 4) return u32(e + 8);
+    }
+    return 0;
+  }
+
+  readIfd(u32(tiff + 4), {
+    0x010F: 'Camera make',
+    0x0110: 'Camera model',
+    0x0112: 'Orientation',
+    0x0131: 'Software',
+    0x0132: 'Date modified',
+  });
+  readIfd(subPtr(0x8769), {
+    0x9003: 'Date taken',
+    0x9004: 'Date digitized',
+    0x9286: 'User comment',
+  });
+
+  // GPS IFD: rationals deg/min/sec + hemisphere refs.
+  final gpsOff = subPtr(0x8825);
+  if (gpsOff > 0 && tiff + gpsOff + 2 <= end) {
+    String refLat = 'N', refLon = 'E';
+    double? latV, lonV;
+    double? rat3(int e) {
+      final off = u32(e + 8);
+      if (tiff + off + 24 > end) return null;
+      double r(int i) {
+        final num = u32(tiff + off + i * 8).toDouble();
+        final den = u32(tiff + off + i * 8 + 4).toDouble();
+        return den == 0 ? 0 : num / den;
+      }
+
+      return r(0) + r(1) / 60 + r(2) / 3600;
+    }
+
+    final count = u16(tiff + gpsOff);
+    for (var i = 0; i < count; i++) {
+      final e = tiff + gpsOff + 2 + i * 12;
+      if (e + 12 > end) break;
+      final tag = u16(e);
+      final type = u16(e + 2);
+      if (tag == 1 && type == 2) refLat = ascii(e + 8 - tiff, 2).isEmpty ? 'N' : String.fromCharCode(b[e + 8]);
+      if (tag == 3 && type == 2) refLon = ascii(e + 8 - tiff, 2).isEmpty ? 'E' : String.fromCharCode(b[e + 8]);
+      if (tag == 2 && type == 5) latV = rat3(e);
+      if (tag == 4 && type == 5) lonV = rat3(e);
+    }
+    if (latV != null && lonV != null) {
+      lat = refLat == 'S' ? -latV : latV;
+      lon = refLon == 'W' ? -lonV : lonV;
+      tags['GPS position'] =
+          '${lat.toStringAsFixed(6)}, ${lon.toStringAsFixed(6)} ($refLat/$refLon)';
+    }
+  }
+
+  return ExifData(tags, lat, lon);
 }

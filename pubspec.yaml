@@ -1,7 +1,7 @@
 name: workbench
-description: Personal OSINT and digital-forensics workbench.
+description: TRACE - personal OSINT and digital-forensics app.
 publish_to: "none"
-version: 0.1.0
+version: 1.0.0+6080
 
 environment:
   sdk: ^3.0.0
@@ -10,6 +10,20 @@ dependencies:
   flutter:
     sdk: flutter
   crypto: ^3.0.8
+  image: ^4.5.4
+  file_picker: ^13.4.1
+  image_picker: ^1.2.4
+  google_mlkit_image_labeling: ^1.0.3
+  google_mlkit_text_recognition: ^1.0.3
+  google_mlkit_barcode_scanning: ^1.0.3
+  google_mlkit_language_id: ^1.0.3
+  google_mlkit_translation: ^1.0.3
+  http: ^1.2.0
+  url_launcher: ^6.3.3
+  shared_preferences: ^2.5.6
+  flutter_secure_storage: ^11.2.0
+  path_provider: ^2.1.5
+  tflite_flutter: ^0.12.1
 
 dev_dependencies:
   flutter_test:
@@ -21,9 +35,17 @@ flutter:
   # workbench-app-src-backup.zip in this repo - unzip and restore assets/fonts/
   # then uncomment this section for the JetBrains Mono look. Without it the app
   # builds and runs with the system default font.
-  # fonts:
-  #   - family: JetBrainsMono
-  #     fonts:
-  #       - asset: assets/fonts/JetBrainsMono.ttf
-  #       - asset: assets/fonts/JetBrainsMono-Bold.ttf
-  #         weight: 700
+  fonts:
+    - family: NotoSansJP
+      fonts:
+        - asset: assets/fonts/NotoSansJP-Regular.ttf
+    - family: JetBrainsMono
+      fonts:
+        - asset: assets/fonts/JetBrainsMono.ttf
+        - asset: assets/fonts/JetBrainsMono-Bold.ttf
+          weight: 700
+  assets:
+    - assets/reference_images/
+    - assets/username/
+    - assets/reference_catalog.json
+    - assets/reference_embeddings.json
