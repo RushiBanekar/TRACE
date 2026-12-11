@@ -1,7 +1,7 @@
 name: workbench
 description: TRACE - personal OSINT and digital-forensics app.
 publish_to: "none"
-version: 1.0.0+6080
+version: 1.0.1+6090
 
 environment:
   sdk: ^3.0.0

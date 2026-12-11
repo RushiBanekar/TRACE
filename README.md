@@ -7,7 +7,7 @@ Personal OSINT and digital-forensics app for Android, written in Flutter. All an
 - **Decoder** - auto-detects an encoding or cipher in a pasted string or a scanned code and shows every candidate decode ranked by likelihood, with the reasoning for each.
 - **Forensics** - image and file analysis: metadata from wherever it hides in a file, OCR on the photo with boxes drawn over the exact text lines the recogniser returned, an enhance pass (grayscale, contrast, sharpen, upscale) that re-runs OCR on a cleaned copy while keeping the original results, barcode reading, and reference-photo comparison.
 - **Evidence log** - append-only log where every entry carries a SHA-256 hash of its content, so a record cannot be quietly edited after the fact.
-- **Dossier** - takes a name, email or username, gathers public profile hits across a fixed set of public sources, and ranks them for closeness using only text the user supplies about themselves (name, college, city, course, interests, handles). Photos in the results are loaded from each profile's own public URL and shown above the details.
+- **Dossier** - takes a name, email or username, gathers public profile hits across a fixed set of public sources, and ranks them for closeness using only text the user supplies about themselves (name, college, city, course, interests, handles). Photos in the results are loaded from each profile's own public URL and shown above the details. It also has an Instagram lookup that reports what Instagram actually returns to a logged-out client: every public endpoint now answers with a login page, so the screen lists the endpoints it tried, their answers, and the lookups that need an account rather than pretending to fill them in.
 
 ## Status
 

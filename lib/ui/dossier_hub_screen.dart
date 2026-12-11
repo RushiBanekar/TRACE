@@ -13,6 +13,7 @@ import 'dart:io';
 import 'dossier_screen.dart';
 import 'reports_view.dart';
 import 'email_search_view.dart';
+import 'instagram_screen.dart';
 import 'person_search_screen.dart';
 
 /// DOSSIER: the merged section. Name, Email and Username (the original
@@ -222,7 +223,7 @@ class _DossierHubScreenState extends State<DossierHubScreen> {
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
-      length: 4,
+      length: 5,
       child: Scaffold(
         appBar: AppBar(
           title: const Text('DOSSIER'),
@@ -230,6 +231,7 @@ class _DossierHubScreenState extends State<DossierHubScreen> {
             Tab(text: 'NAME'),
             Tab(text: 'EMAIL'),
             Tab(text: 'USERNAME'),
+            Tab(text: 'INSTAGRAM'),
             Tab(text: 'REPORTS'),
           ]),
         ),
@@ -269,6 +271,7 @@ class _DossierHubScreenState extends State<DossierHubScreen> {
                 onSaveReport: _saveReport,
               ),
               DossierScreen(catalog: widget.catalog, onSaveReport: _saveReport),
+              const InstagramScreen(),
               _reports == null
                   ? const SizedBox()
                   : ReportsView(store: _reports!, version: _reportVersion),
